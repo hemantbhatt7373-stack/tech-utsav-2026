@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tech-Utsav 2026 | Home</title>
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Internal CSS -->
+    <style>
+        .banner {
+            background-color: #ffedd5;
+            border-left: 5px solid #ea580c;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .dark-theme {
+            background-color: #0f172a !important;
+            color: #f8fafc !important;
+            border-color: #38bdf8 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="index.html" class="active">Home</a>
+        <a href="events.html">Events & Media</a>
+        <a href="register.html">Student Registration</a>
+    </div>
+
+    <div class="container" id="mainBox">
+        <!-- Inline CSS example -->
+        <h1 style="color: #ea580c; text-align: center;">TECH-UTSAV 2026 - College Tech Fest</h1>
+        
+        <div class="banner" id="noticeBanner">
+            <h3>Latest Campus Announcement:</h3>
+            <p id="noticeText">Registrations are open for Coding Hackathon, Robo-Race, and Web Design Sprint!</p>
+            <button class="btn" onclick="changeNotice()">Update Notice & Style (DOM Demo)</button>
+            <button class="btn" style="background-color:#334155;" onclick="toggleTheme()">Switch Box Theme</button>
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=900" alt="College Tech Fest" style="width:100%; height:240px; object-fit:cover; border-radius:5px;">
+
+        <h2>Why Participate? (Box Model Cards)</h2>
+        <div class="card-row">
+            <div class="box-card">
+                <h3>1. Cash Prizes</h3>
+                <p>Win exciting prizes worth Rs. 25,000 across 5 technical competitions.</p>
+            </div>
+            <div class="box-card">
+                <h3>2. Certificates</h3>
+                <p>Official participation and merit certificates for all college students.</p>
+            </div>
+            <div class="box-card">
+                <h3>3. Live Workshops</h3>
+                <p>Hands-on sessions on IoT, Web Development, and C Programming.</p>
+            </div>
+        </div>
+
+        <h2>Event Guidelines</h2>
+        <ul>
+            <li>Carry your valid college ID card on the event day.</li>
+            <li>Reporting time is 9:30 AM at the Main Auditorium.</li>
+            <li>Solo and team registrations are allowed.</li>
+        </ul>
+
+        <h3>Registration Steps</h3>
+        <ol>
+            <li>Check the schedule on the <a href="events.html">Events & Media</a> page.</li>
+            <li>Go to the <a href="register.html">Student Registration</a> page.</li>
+            <li>Fill details, check eligibility, and submit the form.</li>
+        </ol>
+    </div>
+
+    <footer>
+        Tech-Utsav 2026 | Department of Computer Science & IoT
+    </footer>
+
+    <script>
+        // DOM Manipulation: Changing content and styles dynamically
+        function changeNotice() {
+            var txt = document.getElementById("noticeText");
+            var box = document.getElementById("noticeBanner");
+
+            txt.innerHTML = "HURRY UP! Last 50 seats left for the Web Design & Coding Challenge!";
+            box.style.backgroundColor = "#dcfce7";
+            box.style.borderLeft = "5px solid #16a34a";
+            box.style.color = "#14532d";
+        }
+
+        function toggleTheme() {
+            var main = document.getElementById("mainBox");
+            main.classList.toggle("dark-theme");
+        }
+    </script>
+
+</body>
+</html>

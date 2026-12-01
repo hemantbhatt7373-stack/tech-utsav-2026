@@ -1,0 +1,130 @@
+/* External CSS */
+body {
+    font-family: Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f5;
+    color: #222;
+}
+
+/* Dynamic Navigation Bar with Pseudo-classes */
+.navbar {
+    background-color: #1e293b;
+    overflow: hidden;
+    padding: 0 20px;
+}
+
+.navbar a {
+    float: left;
+    color: white;
+    text-decoration: none;
+    padding: 15px 20px;
+    font-size: 15px;
+}
+
+.navbar a:hover {
+    background-color: #f97316;
+    color: #fff;
+}
+
+.navbar a.active {
+    background-color: #ea580c;
+    font-weight: bold;
+}
+
+/* Box Model Demonstration (width, padding, margin, border) */
+.container {
+    width: 88%;
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.card-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.box-card {
+    flex: 1;
+    min-width: 240px;
+    width: 30%;
+    padding: 15px;
+    margin: 5px;
+    border: 2px solid #94a3b8;
+    background-color: #f8fafc;
+    border-radius: 5px;
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #94a3b8;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #1e293b;
+    color: white;
+}
+
+/* Form Styling */
+.form-box {
+    width: 90%;
+    max-width: 500px;
+    margin: 15px auto;
+    padding: 20px;
+    border: 1px solid #94a3b8;
+    background-color: #f8fafc;
+}
+
+.form-box label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.form-box input[type="text"],
+.form-box input[type="email"],
+.form-box input[type="number"],
+.form-box input[type="password"],
+.form-box select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    box-sizing: border-box;
+    border: 1px solid #64748b;
+}
+
+.btn {
+    margin-top: 15px;
+    padding: 10px 18px;
+    background-color: #ea580c;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn:hover {
+    background-color: #c2410c;
+}
+
+footer {
+    text-align: center;
+    padding: 12px;
+    background-color: #1e293b;
+    color: white;
+    margin-top: 30px;
+}

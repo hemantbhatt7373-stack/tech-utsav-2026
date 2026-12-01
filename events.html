@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Events & Media | Tech-Utsav 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .media-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .media-item {
+            flex: 1;
+            min-width: 280px;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="events.html" class="active">Events & Media</a>
+        <a href="register.html">Student Registration</a>
+    </div>
+
+    <div class="container">
+        <h2>Event Schedule & Venue Table</h2>
+        <table>
+            <tr>
+                <th>S.No</th>
+                <th>Event Name</th>
+                <th>Date & Time</th>
+                <th>Venue</th>
+                <th>Entry Fee</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>Code-War (C & Logic)</td>
+                <td>10 Dec, 10:00 AM</td>
+                <td>Computer Lab 1</td>
+                <td>Free</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Web Page Craft</td>
+                <td>10 Dec, 01:30 PM</td>
+                <td>Computer Lab 2</td>
+                <td>Rs. 50</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>IoT Hardware Expo</td>
+                <td>11 Dec, 11:00 AM</td>
+                <td>Main Seminar Hall</td>
+                <td>Rs. 100</td>
+            </tr>
+        </table>
+
+        <h2>Fest Media & Campus Location</h2>
+        <div class="media-grid">
+            <div class="media-item">
+                <h3>1. Fest Theme Audio</h3>
+                <audio controls style="width: 100%;">
+                    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                    Your browser does not support audio tag.
+                </audio>
+            </div>
+
+            <div class="media-item">
+                <h3>2. Previous Fest Teaser Video</h3>
+                <video width="100%" height="180" controls>
+                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                    Your browser does not support video tag.
+                </video>
+            </div>
+        </div>
+
+        <div class="media-item" style="margin-top: 20px;">
+            <h3>3. Campus Map (Iframe)</h3>
+            <iframe 
+                src="https://www.openstreetmap.org/export/embed.html?bbox=75.8400%2C26.7600%2C75.8600%2C26.7800&layer=mapnik" 
+                width="100%" 
+                height="250" 
+                style="border:1px solid #94a3b8;">
+            </iframe>
+        </div>
+    </div>
+
+    <footer>
+        Tech-Utsav 2026 | Department of Computer Science & IoT
+    </footer>
+
+</body>
+</html>

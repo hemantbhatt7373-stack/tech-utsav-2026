@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration | Tech-Utsav 2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="events.html">Events & Media</a>
+        <a href="register.html" class="active">Student Registration</a>
+    </div>
+
+    <div class="container">
+        <h2>Student Registration Form</h2>
+        <p>Fill all details carefully. Eligibility requires <b>Age 17+</b> and <b>12th/Sem Marks >= 60%</b>.</p>
+
+        <div class="form-box">
+            <form onsubmit="return registerStudent()">
+                <label>Full Name (Alphabets Only):</label>
+                <input type="text" id="sname" placeholder="Enter student name">
+
+                <label>Email ID:</label>
+                <input type="email" id="semail" placeholder="example@college.edu">
+
+                <label>Create Portal Password:</label>
+                <input type="password" id="spass" placeholder="Min 6 characters">
+
+                <label>Age:</label>
+                <input type="number" id="sage" placeholder="Enter your age">
+
+                <label>Aggregate Percentage (%):</label>
+                <input type="number" id="smarks" placeholder="Enter percentage">
+
+                <label>Gender:</label>
+                <input type="radio" name="gender" value="Male" checked> Male
+                <input type="radio" name="gender" value="Female"> Female
+
+                <label>Select Event:</label>
+                <select id="sevent">
+                    <option value="">-- Choose Event --</option>
+                    <option value="Code-War (C & Logic)">Code-War (C & Logic)</option>
+                    <option value="Web Page Craft">Web Page Craft</option>
+                    <option value="IoT Hardware Expo">IoT Hardware Expo</option>
+                </select>
+
+                <label>
+                    <input type="checkbox" id="terms"> I confirm my details are correct
+                </label>
+
+                <button type="submit" class="btn">Check Eligibility & Register</button>
+            </form>
+        </div>
+
+        <hr>
+
+        <!-- Dynamic Student Records using Arrays, Objects, and DOM -->
+        <h2>Registered Students List (Live DOM Update)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll / ID</th>
+                    <th>Student Name</th>
+                    <th>Age</th>
+                    <th>Marks (%)</th>
+                    <th>Selected Event</th>
+                </tr>
+            </thead>
+            <tbody id="studentTableBody">
+                <!-- Rows added dynamically by JavaScript -->
+            </tbody>
+        </table>
+
+        <hr style="margin-top: 30px;">
+
+        <!-- Quick Coordinator Login Form -->
+        <h2>Coordinator Login Form</h2>
+        <div class="form-box">
+            <form onsubmit="return checkLogin()">
+                <label>Coordinator Username:</label>
+                <input type="text" id="luser" placeholder="Enter username (admin)">
+                <label>Password:</label>
+                <input type="password" id="lpass" placeholder="Enter password (1234)">
+                <button type="submit" class="btn" style="background-color:#1e293b;">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        Tech-Utsav 2026 | Department of Computer Science & IoT
+    </footer>
+
+    <script>
+        // Array of Objects storing student details
+        var students = [
+            { id: 101, name: "Aarav Sharma", age: 19, marks: 85, event: "Code-War (C & Logic)" },
+            { id: 102, name: "Priya Verma", age: 18, marks: 78, event: "Web Page Craft" }
+        ];
+
+        // Function to display array of objects using DOM manipulation
+        function showStudents() {
+            var tbody = document.getElementById("studentTableBody");
+            tbody.innerHTML = "";
+
+            for (var i = 0; i < students.length; i++) {
+                var row = "<tr>" +
+                            "<td>" + students[i].id + "</td>" +
+                            "<td>" + students[i].name + "</td>" +
+                            "<td>" + students[i].age + "</td>" +
+                            "<td>" + students[i].marks + "%</td>" +
+                            "<td>" + students[i].event + "</td>" +
+                          "</tr>";
+                tbody.innerHTML += row;
+            }
+        }
+
+        // Load initial data when page opens
+        showStudents();
+
+        // Form Validation + Alphabet Check + Conditional Eligibility Check
+        function registerStudent() {
+            var name = document.getElementById("sname").value.trim();
+            var email = document.getElementById("semail").value.trim();
+            var pass = document.getElementById("spass").value;
+            var age = parseInt(document.getElementById("sage").value);
+            var marks = parseFloat(document.getElementById("smarks").value);
+            var eventName = document.getElementById("sevent").value;
+            var terms = document.getElementById("terms").checked;
+
+            // 1. Check empty fields
+            if (name == "" || email == "" || pass == "" || isNaN(age) || isNaN(marks) || eventName == "") {
+                alert("Error: All fields are mandatory! Please fill missing details.");
+                return false;
+            }
+
+            // 2. Validate Name using Alphabets Only
+            var alphaPattern = /^[A-Za-z ]+$/;
+            if (!alphaPattern.test(name)) {
+                alert("Invalid Name: Please enter alphabets only (no numbers or symbols)!");
+                return false;
+            }
+
+            // 3. Password length check
+            if (pass.length < 6) {
+                alert("Invalid Password: Password must be at least 6 characters long!");
+                return false;
+            }
+
+            if (!terms) {
+                alert("Please tick the confirmation checkbox!");
+                return false;
+            }
+
+            // 4. Conditional Statements for User Eligibility with Popup Boxes
+            if (age < 17) {
+                alert("Not Eligible: Minimum age required is 17 years.");
+                return false;
+            } else if (marks < 60) {
+                alert("Not Eligible: Minimum 60% marks required to participate.");
+                return false;
+            } else {
+                alert("Congratulations " + name + "! You are ELIGIBLE and successfully registered.");
+            }
+
+            // 5. Push new student object into Array and update DOM
+            var newStudent = {
+                id: 101 + students.length,
+                name: name,
+                age: age,
+                marks: marks,
+                event: eventName
+            };
+            students.push(newStudent);
+            showStudents();
+
+            // Clear form fields
+            document.getElementById("sname").value = "";
+            document.getElementById("semail").value = "";
+            document.getElementById("spass").value = "";
+            document.getElementById("sage").value = "";
+            document.getElementById("smarks").value = "";
+            document.getElementById("sevent").value = "";
+            document.getElementById("terms").checked = false;
+
+            return false; // Prevents page reload so new row stays visible
+        }
+
+        // Login form validation
+        function checkLogin() {
+            var u = document.getElementById("luser").value.trim();
+            var p = document.getElementById("lpass").value.trim();
+
+            if (u == "" || p == "") {
+                alert("Please enter both username and password!");
+                return false;
+            }
+
+            if (u == "admin" && p == "1234") {
+                alert("Login Successful! Welcome Coordinator.");
+            } else {
+                alert("Invalid Username or Password!");
+            }
+            return false;
+        }
+    </script>
+
+</body>
+</html>
